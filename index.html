@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curriculum Monitoring | Marian RC Secondary School</title>
+<meta name="description" content="Curriculum monitoring, Teacher File Audits and Lesson Plan checks for Marian Roman Catholic Secondary School staff.">
+<meta name="theme-color" content="#1A1A1A">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Marian Audit">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Curriculum Monitoring | Marian RC Secondary School">
+<meta property="og:description" content="Teacher File Audits and Lesson Plan checks for Marian staff. Sign in with your registered Google account.">
+<meta property="og:image" content="https://marianrcs.github.io/CMTool/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#D38F19; --gold-dark:#8A5A06; --gold-soft:#FBF1DF;
+  --blue:#79B5D8; --blue-dark:#1F5A7D; --blue-soft:#EAF4FA;
+  --ink:#1A1A1A; --muted:#5C5C5C; --line:#E2E2E2; --bg:#F7F7F5; --white:#FFFFFF;
+  --no:#B3261E; --no-soft:#FCEBEA;
+  --radius:10px;
+  --font:"Century Gothic","Gotham","Didact Gothic","URW Gothic","Avant Garde",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.hidden{display:none !important}
+
+/* Header */
+header.top{background:var(--ink);color:var(--white);border-bottom:5px solid var(--gold)}
+.top-inner{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.crest{width:58px;height:62px;background:var(--white);border-radius:8px;padding:4px;flex:none;display:flex;align-items:center;justify-content:center}
+.crest img{max-width:100%;max-height:100%}
+.brand h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px}
+.brand p{margin:2px 0 0;color:var(--blue);font-size:13.5px;letter-spacing:.3px}
+.user-chip{margin-left:auto;font-size:12.5px;color:#cfcfcf;text-align:right}
+
+nav.tabs{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.tabs-inner{max-width:1080px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto}
+.tab{background:none;border:none;padding:14px 14px 12px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;font-weight:600}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--ink);border-bottom-color:var(--gold)}
+
+.banner{max-width:1080px;margin:14px auto 0;padding:10px 14px;border-radius:var(--radius);background:var(--blue-soft);border:1px solid var(--blue);color:var(--blue-dark);font-size:13.5px}
+
+main{max-width:1080px;margin:0 auto;padding:18px 20px 120px}
+.page-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.page-title h2{margin:0;font-size:22px}
+.page-title p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
+.card-head{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;user-select:none}
+.card-head h3{margin:0;font-size:16px;flex:1}
+.card-head .count{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.card-head .chev{transition:transform .2s;color:var(--muted)}
+.card.collapsed .chev{transform:rotate(-90deg)}
+.card.collapsed .card-body{display:none}
+.card-body{border-top:1px solid var(--line)}
+.card.static .card-head{cursor:default}
+.sec-bar{height:4px;background:var(--line)}
+.sec-bar span{display:block;height:100%;background:var(--gold);width:0;transition:width .25s}
+.badge-done{background:var(--blue-soft);color:var(--blue-dark);border-radius:20px;padding:2px 9px;font-size:12px;font-weight:600}
+
+/* Details grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 16px;padding:16px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted);font-weight:600}
+label.f .req{color:var(--no)}
+input[type=text],input[type=date],input[type=number],select,textarea{border:1px solid #CFCFCF;border-radius:8px;padding:9px 10px;background:var(--white);color:var(--ink);font-weight:400;width:100%}
+textarea{resize:vertical;min-height:62px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.invalid{border-color:var(--no) !important;background:var(--no-soft) !important}
+
+/* Items */
+.item{display:grid;grid-template-columns:62px 1fr auto;gap:6px 12px;padding:12px 16px;border-bottom:1px solid #F0F0F0;align-items:center}
+.item:last-child{border-bottom:none}
+.item.sub{padding-left:34px;background:#FCFCFB}
+.item.sub .ref{color:var(--muted)}
+.item.heading{background:var(--gold-soft);grid-template-columns:62px 1fr}
+.item.heading .txt{font-weight:700}
+.item.flag{box-shadow:inset 3px 0 0 var(--no)}
+.ref{font-weight:700;font-size:13px;color:var(--gold-dark)}
+.txt{font-size:14.5px}
+.txt .hint{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.choices{display:flex;gap:6px}
+.chip{border:1.5px solid #CFCFCF;background:var(--white);border-radius:20px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:13.5px;min-width:52px}
+.chip:hover{border-color:var(--ink)}
+.chip.on.yes{background:var(--blue);border-color:var(--blue);color:#0F3B55}
+.chip.on.no{background:var(--no);border-color:var(--no);color:var(--white)}
+.chip.on.na{background:#8D8D8D;border-color:#8D8D8D;color:var(--white)}
+.chip.on.rate{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.chip.opt{font-weight:500;padding:5px 12px}
+.chip.opt.on{background:var(--blue-soft);border-color:var(--blue-dark);color:var(--blue-dark)}
+.extra{grid-column:2 / -1;display:flex;flex-direction:column;gap:8px}
+.link{background:none;border:none;color:var(--blue-dark);cursor:pointer;padding:0;font-size:13px;font-weight:600;text-align:left;width:max-content}
+.remedial{border:1px solid #F1C9C6;background:var(--no-soft);border-radius:8px;padding:10px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.remedial label.f{color:#7A1E18}
+.remedial .full{grid-column:1/-1}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.scale-key{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 16px;font-size:12.5px;color:var(--muted);background:#FCFCFB;border-bottom:1px solid var(--line)}
+.scale-key b{color:var(--ink)}
+
+/* Sticky footer */
+.footer-bar{position:fixed;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.05);z-index:30}
+.footer-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.prog{flex:1;min-width:200px}
+.prog-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:5px}
+.prog-top b{color:var(--ink)}
+.prog-track{height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog-track span{display:block;height:100%;background:var(--gold);width:0;transition:width .25s}
+.stat{text-align:center;min-width:86px}
+.stat .v{font-size:20px;font-weight:700}
+.stat .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.btn{border:none;border-radius:8px;padding:11px 18px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--white)}
+.btn.primary:hover{background:#333}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.ghost{background:var(--white);border:1.5px solid #CFCFCF;color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* Messages */
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--white);padding:11px 18px;border-radius:8px;z-index:50;font-size:14px;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.toast.err{background:var(--no)}
+
+/* Summary */
+.summary-head{padding:18px;display:flex;gap:16px;align-items:center;border-bottom:4px solid var(--gold)}
+.summary-head img{width:54px}
+.summary-head h3{margin:0;font-size:18px}
+.summary-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;padding:16px;font-size:14px}
+.kv div span{display:block;color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.big-stats{display:flex;gap:12px;flex-wrap:wrap;padding:0 16px 16px}
+.big-stats .s{flex:1;min-width:120px;background:var(--blue-soft);border-radius:8px;padding:12px;text-align:center}
+.big-stats .s .v{font-size:24px;font-weight:700;color:var(--blue-dark)}
+.big-stats .s.warn{background:var(--no-soft)} .big-stats .s.warn .v{color:var(--no)}
+.big-stats .s .l{font-size:12px;color:var(--muted)}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th{background:var(--ink);color:var(--white);text-align:left;padding:8px 10px;font-weight:600}
+table.t td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t tr:nth-child(even) td{background:#FAFAF8}
+.pad{padding:16px}
+.meter{display:inline-block;width:90px;height:7px;background:var(--line);border-radius:4px;vertical-align:middle;margin-right:8px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--blue)}
+.status{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;background:var(--gold-soft);color:var(--gold-dark)}
+.status.done{background:var(--blue-soft);color:var(--blue-dark)}
+.actions-row{display:flex;gap:10px;flex-wrap:wrap;padding:16px;border-top:1px solid var(--line)}
+
+/* Sign-off */
+.so-list{display:flex;flex-direction:column}
+.so-row{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center;cursor:pointer}
+.so-row:hover{background:var(--blue-soft)}
+.so-row.sel{background:var(--blue-soft);box-shadow:inset 3px 0 0 var(--blue-dark)}
+.so-row small{display:block;color:var(--muted);font-size:12px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;padding:16px}
+.step{flex:1;min-width:130px;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}
+.step b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted)}
+.step.ok{border-color:var(--blue);background:var(--blue-soft)}
+.step.next{border-color:var(--gold);background:var(--gold-soft)}
+.empty{padding:28px 16px;text-align:center;color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#FCFCFB}
+.filters input,.filters select{width:auto;min-width:160px}
+
+/* Sign-in */
+.gate{position:fixed;inset:0;z-index:100;background:var(--ink);display:flex;align-items:center;justify-content:center;padding:20px;border-top:8px solid var(--blue);border-bottom:10px solid var(--gold)}
+.gate-card{background:var(--white);border-radius:16px;max-width:420px;width:100%;padding:32px 28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.gate-card img{width:96px;margin-bottom:10px}
+.gate-card h2{margin:0;font-size:21px}
+.gate-card .sub{margin:4px 0 0;color:var(--gold-dark);font-weight:700}
+.gate-card p.msg{color:var(--muted);font-size:14px;margin:18px 0}
+.gate-btn{display:flex;justify-content:center;min-height:44px}
+.gate-err{margin-top:14px;padding:10px;border-radius:8px;background:var(--no-soft);color:var(--no);font-size:13.5px}
+.user-chip button{background:none;border:1px solid #555;color:#ddd;border-radius:6px;padding:3px 9px;margin-left:8px;cursor:pointer;font-size:12px}
+.user-chip button:hover{border-color:var(--gold);color:var(--white)}
+@media (max-width:700px){
+  .item{grid-template-columns:48px 1fr}
+  .item .choices{grid-column:1/-1;justify-content:flex-start;padding-left:48px}
+  .item.sub{padding-left:18px}
+  .extra{grid-column:1/-1}
+  .remedial{grid-template-columns:1fr}
+  .so-row{grid-template-columns:1fr 1fr}
+  .user-chip{display:none}
+  .stat{display:none}
+  .footer-inner{gap:10px}
+  .prog{min-width:100%}
+}
+@media print{
+  header.top,nav.tabs,.footer-bar,.banner,.actions-row,.no-print{display:none !important}
+  body{background:#fff;font-size:12px}
+  main{padding:0;max-width:none}
+  .card{border:none;break-inside:avoid}
+  table.t th{background:#1A1A1A !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .summary-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="crest"><img alt="Marian crest" src="icons/crest.png"></div>
+    <div class="brand">
+      <h1>Marian Roman Catholic Secondary School</h1>
+      <p>Curriculum Monitoring and Teacher File Audit</p>
+    </div>
+    <div class="user-chip" id="userChip"></div>
+  </div>
+</header>
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" data-view="tfa">Teacher File Audit</button>
+    <button class="tab" data-view="lpb">Lesson Plan and Learner Books</button>
+    <button class="tab" data-view="sign">Sign-off and reports</button>
+  </div>
+</nav>
+<div class="banner hidden" id="demoBanner"><b>Preview mode.</b> This copy isn't connected to the school's Google Sheet yet, so nothing you enter is saved. Once config.js has the Apps Script link and sign-in client ID, staff sign in and submissions go straight to the Sheet.</div>
+
+<main>
+  <section id="view-tfa"></section>
+  <section id="view-lpb" class="hidden"></section>
+  <section id="view-sign" class="hidden"></section>
+  <section id="view-summary" class="hidden"></section>
+</main>
+
+<div class="gate hidden" id="gate">
+  <div class="gate-card">
+    <img src="icons/crest.png" alt="Marian crest">
+    <h2>Marian Roman Catholic Secondary School</h2>
+    <div class="sub">Curriculum Monitoring</div>
+    <p class="msg" id="gateMsg">Sign in with the Google account the school has registered for you.</p>
+    <div class="gate-btn" id="gsiBtn"></div>
+    <div class="gate-err hidden" id="gateErr"></div>
+  </div>
+</div>
+
+<div class="footer-bar" id="footerBar">
+  <div class="footer-inner">
+    <div class="prog">
+      <div class="prog-top"><span id="progLabel">Progress</span><b id="progText">0 of 0 answered</b></div>
+      <div class="prog-track"><span id="progFill"></span></div>
+    </div>
+    <div class="stat"><div class="v" id="statMain">-</div><div class="l" id="statMainLabel">Compliance</div></div>
+    <div class="stat"><div class="v" id="statNo" style="color:var(--no)">0</div><div class="l">Not met</div></div>
+    <button class="btn ghost" id="btnClear">Clear form</button>
+    <button class="btn primary" id="btnSubmit">Submit</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CHECKLIST CONTENT
+   type: yn (Yes/No), text (written answer), heading (no answer)
+   na: true allows Not applicable
+   showIf: [ref, value] only shows the item when that answer is given
+   ========================================================= */
+const TFA_SECTIONS = [
+  {id:'1A', title:'1. Planning documents in the Teacher File', items:[
+    {ref:'1.5', text:'Annual Teaching Plan (ATP)'},
+    {ref:'1.5.1', text:'Teacher is up to date with the ATP (CAPS content covered)', sub:1},
+    {ref:'1.5.2', text:'Areas of content not covered', sub:1, type:'text', showIf:['1.5.1','No']},
+    {ref:'1.5.3', text:'Reasons identified', sub:1, type:'text', showIf:['1.5.1','No']},
+    {ref:'1.5.4', text:'Planned intervention', sub:1, type:'text', showIf:['1.5.1','No']},
+    {ref:'1.6', text:'Weekly / biweekly planning'},
+    {ref:'1.7', text:'Lesson preparation'},
+    {ref:'1.8', text:'Planned interventions and additional support / expanded opportunities / progressed learners'}
+  ]},
+  {id:'1B', title:'1. LTSM in the Teacher File', items:[
+    {ref:'1.9', text:'CAPS-aligned textbook'},
+    {ref:'1.10', text:'Class list with textbook numbers of learners'},
+    {ref:'1.11', text:'LTSM inventory'},
+    {ref:'1.12', text:'Workbooks being used (incorporated in planning)'},
+    {ref:'1.13', text:'Additional resources'},
+    {ref:'1.14', text:'Practical work', type:'heading'},
+    {ref:'1.14.1', text:'Consumables', sub:1, na:1},
+    {ref:'1.14.2', text:'Equipment for practical tasks', sub:1, na:1}
+  ]},
+  {id:'1C', title:'1. Learner evidence', items:[
+    {ref:'1.15', text:'Complete learner information'},
+    {ref:'1.16', text:'Learner evidence (workbooks, learner books, homework) correlates with teacher planning (dates and content)'},
+    {ref:'1.17', text:'Learner evidence (workbooks, learner books, homework) correlates with CAPS'},
+    {ref:'1.18', text:'Books marked, dated and given appropriate feedback'},
+    {ref:'1.19', text:'Study guides and other additional resources'},
+    {ref:'1.20', text:'Evidence of practical work', na:1},
+    {ref:'1.21', text:'Learner performance in formal assessment'}
+  ]},
+  {id:'2', title:'2. Assessment', items:[
+    {ref:'2.1', text:'Teacher has access to the Assessment Policy (CAM)'},
+    {ref:'2.2', text:'Annual Assessment Programme (school)'},
+    {ref:'2.3', text:'Assessment Policy (school)'},
+    {ref:'2.4', text:'Intervention strategies'},
+    {ref:'2.5', text:'Examination Guidelines'},
+    {ref:'2.6', text:'Teacher Subject Programme of Assessment', type:'heading'},
+    {ref:'2.6.1', text:'CAPS SBA assessment tasks reflected in the programme', sub:1},
+    {ref:'2.6.2', text:'Teacher adheres to the Subject Programme of Assessment', sub:1},
+    {ref:'2.6.3', text:'Dates align with completion of content', sub:1},
+    {ref:'2.7', text:'Formal assessment tasks aligned to CAPS prescripts'},
+    {ref:'2.8', text:'Formal assessment tasks completed up to date (Programme of Assessment)'},
+    {ref:'2.8.1', text:'Task 1', sub:1},
+    {ref:'2.8.2', text:'Task 2', sub:1, na:1},
+    {ref:'2.8.3', text:'Task 3', sub:1, na:1},
+    {ref:'2.9', text:'Formal assessment tasks moderated, dated and signed'},
+    {ref:'2.10', text:'Formal assessment tasks: memoranda and assessment tools (rubrics, etc.) included'},
+    {ref:'2.11', text:'Evidence of informal assessment that informs revision, planning and support for formal assessment'},
+    {ref:'2.12', text:'Concessions are indicated and implemented', na:1}
+  ]},
+  {id:'3', title:'3. Moderation', items:[
+    {ref:'3.1', text:'Moderation Policy (school)'},
+    {ref:'3.2', text:'Evidence of moderation of assessment instruments: tests and exams'},
+    {ref:'3.2.1a', text:'Content specified in CAPS is covered', sub:1},
+    {ref:'3.2.1b', text:'Cognitive levels aligned to policy and guideline documents (CAPS, etc.)', sub:1},
+    {ref:'3.2.2', text:'Content in planning documents is reflected', hint:'Learners are not tested on content that has not been taught', sub:1},
+    {ref:'3.2.3', text:'Types of questions differ and reflect national and provincial examples', sub:1},
+    {ref:'3.2.4', text:'Analysis of questions has been included', sub:1},
+    {ref:'3.2.5', text:'Time allocation aligned to policy prescripts', sub:1},
+    {ref:'3.2.6', text:'Mark allocation clearly indicated', sub:1},
+    {ref:'3.2.7', text:'Language (proper editing and layout)', sub:1},
+    {ref:'3.2.8', text:'Assessment tools included for moderation (memorandum, rubric, etc.)', sub:1},
+    {ref:'3.3', text:'Evidence of moderation of assessment instruments: assessment tasks'},
+    {ref:'3.4', text:'Moderation report on assessment instruments'},
+    {ref:'3.5', text:'Moderation of a sample of marked scripts'},
+    {ref:'3.5.1', text:'Quality of marking', sub:1},
+    {ref:'3.5.2', text:"Marking aligned to the moderator's recommendations", sub:1},
+    {ref:'3.5.3', text:'Marks aligned with mark allocation', sub:1},
+    {ref:'3.5.4', text:'Quality of feedback to learners', sub:1},
+    {ref:'3.6', text:'Moderation of learner evidence'},
+    {ref:'3.6.1', text:'Written work has been marked, dated and signed', sub:1},
+    {ref:'3.6.2', text:'Feedback is constructive and indicates areas for improvement', sub:1},
+    {ref:'3.6.3', text:'Evidence that the HOD verifies the moderation process', sub:1}
+  ]},
+  {id:'4', title:'4. Recording and Reporting', items:[
+    {ref:'4.1', text:'Evidence of informal assessment'},
+    {ref:'4.2', text:'Formal recording', type:'heading'},
+    {ref:'4.2.1', text:'Reflects correct and complete learner information', sub:1},
+    {ref:'4.2.2', text:'Marks are correctly recorded', sub:1},
+    {ref:'4.2.3', text:'Marks have been verified', sub:1},
+    {ref:'4.2.4', text:'SBA audit done for the term', sub:1},
+    {ref:'4.2.5', text:'Overall performance in the subject is reflected', sub:1},
+    {ref:'4.2.6', text:'Learner achievement correlates with learner performance', sub:1},
+    {ref:'4.3', text:'Learners with concessions are indicated', na:1},
+    {ref:'4.4', text:'Analysis of assessment / results (subject / field / item analysis)'},
+    {ref:'4.5', text:'Intervention and support strategies are reflected'},
+    {ref:'4.6', text:'Learners receive report cards quarterly'},
+    {ref:'4.7', text:'Learners receive feedback on their performance and promotion requirements'}
+  ]},
+  {id:'5', title:'5. Monitoring and Support', items:[
+    {ref:'5.1', text:'Report from HOD / Head of Subject'},
+    {ref:'5.1.1', text:'All classes in the grade follow the same sequence and pace in curriculum coverage', sub:1},
+    {ref:'5.2', text:"Teacher's Personal Growth Plan"},
+    {ref:'5.3', text:'Evidence of support', type:'heading'},
+    {ref:'5.3.1', text:'Courses attended', sub:1, na:1},
+    {ref:'5.3.2', text:"Feedback from the Subject Advisor's report", sub:1, na:1},
+    {ref:'5.3.3', text:'Minutes of subject meetings (school)', sub:1}
+  ]}
+];
+
+const RATING = [
+  {v:1, l:'Not evident'}, {v:2, l:'Partly evident'}, {v:3, l:'Evident'}, {v:4, l:'Exemplary'}
+];
+
+const LPB_SECTIONS = [
+  {id:'A', title:'A. Lesson Plan', rating:true, items:[
+    {ref:'A1', text:'Curriculum coverage', type:'heading'},
+    {ref:'A1.1', text:'Ensures curriculum coverage and accountability', sub:1, type:'rate'},
+    {ref:'A1.2', text:'Meets mandated standards and pacing guides across the term', sub:1, type:'rate'},
+    {ref:'A2', text:'Lesson content', type:'heading'},
+    {ref:'A2.1', text:'In-depth / comprehensive coverage of the curriculum topic', sub:1, type:'rate'},
+    {ref:'A2.2', text:'Breaks complex topics into teachable chunks in a logical progression', sub:1, type:'rate'},
+    {ref:'A3', text:'Time management', hint:'Realistic time for introduction, guided practice, independent work and closure', type:'rate'},
+    {ref:'A4', text:'Teaching methodology', type:'rate', options:['Lecture','Modelling','Cooperative learning','Investigative','Other']},
+    {ref:'A5', text:'Activities', type:'rate', options:['Class notes','Textbook exercises','Previous exam examples','Worksheets','Facilitates collaboration, peer observation and sharing of good practice','Supports teaching to learn','Differentiated: extensions for diverse learners']},
+    {ref:'A6', text:'Homework instruction / exercise', type:'rate', options:['Notes (PPT or board)','Textbook exercises','Previous exam exercises','Worksheets']},
+    {ref:'A7', text:'Use of technology', type:'rate', na:1, options:['Data projector','Videos','Tablets','Other']}
+  ]},
+  {id:'B', title:'B. Learner Writing Books', items:[
+    {ref:'B1', text:'ATP pasted in book'},
+    {ref:'B2', text:'Contains regular classwork, homework and practical tasks'},
+    {ref:'B3', text:"Content and dates correlate between the teacher's lesson planning, the year plan and work covered to date in learner books"},
+    {ref:'B4', text:'Shows clear teacher marking, corrections, dates and feedback'},
+    {ref:'B5', text:'Writing book is neatly covered'}
+  ]}
+];
+
+const FORMS = {
+  tfa: {
+    key:'tfa', name:'Teacher File Audit', sections:TFA_SECTIONS,
+    intro:'Complete one audit per teacher, per subject and grade. Every "No" needs a remedial action so it can be followed up.',
+    details:[
+      {id:'year', label:'Year', type:'number', req:1},
+      {id:'term', label:'Term', type:'select', options:['1','2','3','4'], req:1},
+      {id:'auditDate', label:'Date of audit', type:'date', req:1},
+      {id:'teacher', label:'Subject teacher', list:'teachers', req:1},
+      {id:'subject', label:'Subject', list:'subjects', req:1},
+      {id:'grade', label:'Grade', list:'grades', req:1},
+      {id:'monitor', label:'Name of monitor', list:'monitors', req:1},
+      {id:'monitorRole', label:'Monitor role', type:'select', options:['Departmental Head','Head of Subject','Deputy Principal','Principal','Subject Advisor','Other'], req:1}
+    ]
+  },
+  lpb: {
+    key:'lpb', name:'Lesson Plan and Learner Books', sections:LPB_SECTIONS,
+    intro:'A shorter check of one lesson plan and a sample of learner writing books, done by the Departmental Head.',
+    details:[
+      {id:'year', label:'Year', type:'number', req:1},
+      {id:'term', label:'Term', type:'select', options:['1','2','3','4'], req:1},
+      {id:'auditDate', label:'Date', type:'date', req:1},
+      {id:'teacher', label:'Educator', list:'teachers', req:1},
+      {id:'subject', label:'Subject', list:'subjects', req:1},
+      {id:'grade', label:'Grade', list:'grades', req:1},
+      {id:'monitor', label:'Checked by (Departmental Head)', list:'monitors', req:1},
+      {id:'atp', label:'Curriculum section (ATP)', req:1},
+      {id:'topic', label:'Topic', req:1},
+      {id:'timeFrame', label:'Time frame'}
+    ]
+  }
+};
+
+/* =========================================================
+   BACKEND BRIDGE
+   Live: Apps Script web app via fetch. Preview: in-memory mock.
+   ========================================================= */
+const CFG = window.MARIAN_CONFIG || {};
+const LIVE = !!(CFG.apiUrl && CFG.clientId && CFG.apiUrl.indexOf('PASTE')<0 && CFG.clientId.indexOf('PASTE')<0);
+const MOCK = (function(){
+  const audits = [];
+  let n = 0;
+  return {
+    getInitData(){
+      return {
+        email:'',
+        lists:{
+          teachers:['Ms A. Adams','Mr B. Botha','Mrs C. Daniels','Mr D. Jacobs'],
+          subjects:['Mathematics','Mathematical Literacy','English Home Language','Afrikaans First Additional Language','Life Sciences','Physical Sciences','Accounting','Geography','History','Life Orientation'],
+          grades:['8','9','10','11','12'],
+          monitors:['Mrs E. Fortuin (DH)','Mr F. Hendricks (DH)','Mrs G. Isaacs (Deputy Principal)']
+        }
+      };
+    },
+    submitAudit(p){
+      n++;
+      const id = [p.details.year,'T'+p.details.term,(p.details.subject||'').replace(/[^A-Za-z]/g,'').slice(0,4).toUpperCase(),'G'+p.details.grade,String(n).padStart(3,'0')].join('-');
+      audits.push({id, form:p.formName, details:p.details, stats:p.stats, status: p.formKey==='tfa' ? 'Awaiting teacher' : 'Awaiting teacher', signoffs:{}, submitted:new Date().toISOString().slice(0,10)});
+      return {id, report:{error:'preview'}};
+    },
+    getReportPdf(){ return {error:'preview'}; },
+    getPending(){ return audits.map(a=>({id:a.id, form:a.form, teacher:a.details.teacher, subject:a.details.subject, grade:a.details.grade, term:a.details.term, year:a.details.year, auditDate:a.details.auditDate, monitor:a.details.monitor, compliance:a.stats.compliance, avgRating:a.stats.avgRating, no:a.stats.no, status:a.status, signoffs:a.signoffs, pdfUrl:''})); },
+    signOff(id, role, name, comment){
+      const a = audits.find(x=>x.id===id); if(!a) throw new Error('Audit not found');
+      a.signoffs[role] = {name, date:new Date().toISOString().slice(0,10), comment};
+      a.status = nextStatus(a.form, a.signoffs);
+      return {status:a.status, report:{error:'preview'}};
+    }
+  };
+})();
+
+/* ---------- Google sign-in ---------- */
+let AUTH = {token:null, exp:0, email:'', name:''};
+let authWaiters = [];
+function decodeJwt(t){
+  const p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+  return JSON.parse(decodeURIComponent(Array.prototype.map.call(atob(p),function(c){return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2);}).join('')));
+}
+function authValid(){ return AUTH.token && AUTH.exp*1000 > Date.now()+60000; }
+function setAuth(token){
+  const p=decodeJwt(token);
+  AUTH={token:token, exp:p.exp, email:p.email||'', name:p.name||p.email||''};
+  try{ sessionStorage.setItem('marian_cm_token', token); }catch(e){}
+  drawUser();
+}
+function clearAuth(){ AUTH={token:null,exp:0,email:AUTH.email,name:''}; try{ sessionStorage.removeItem('marian_cm_token'); }catch(e){} drawUser(); }
+function drawUser(){
+  const el=document.getElementById('userChip');
+  if(!LIVE || !AUTH.token){ el.textContent=''; return; }
+  el.innerHTML = esc(AUTH.name)+'<br><small>'+esc(AUTH.email)+'</small> <button type="button" id="btnSignOut">Sign out</button>';
+  document.getElementById('btnSignOut').onclick=signOut;
+}
+function showGate(msg, err){
+  document.getElementById('gate').classList.remove('hidden');
+  document.getElementById('gateMsg').textContent = msg || 'Sign in with the Google account the school has registered for you.';
+  const e=document.getElementById('gateErr'); e.classList.toggle('hidden', !err); e.textContent=err||'';
+  try{ if(!err) google.accounts.id.prompt(); }catch(x){}
+}
+function hideGate(){ document.getElementById('gate').classList.add('hidden'); }
+function onCredential(resp){
+  setAuth(resp.credential);
+  hideGate();
+  const w=authWaiters; authWaiters=[]; w.forEach(function(f){ f(); });
+}
+function ensureAuth(){
+  if(authValid()) return Promise.resolve();
+  return new Promise(function(resolve){
+    authWaiters.push(resolve);
+    showGate(AUTH.email ? 'Your session has timed out. Sign in again to carry on. Your answers are still here.' : null);
+  });
+}
+function signOut(){
+  try{ google.accounts.id.disableAutoSelect(); }catch(e){}
+  clearAuth(); AUTH.email=''; showGate('You have signed out.');
+}
+function loadGis(){
+  return new Promise(function(resolve,reject){
+    const s=document.createElement('script'); s.src='https://accounts.google.com/gsi/client'; s.async=true;
+    s.onload=resolve; s.onerror=function(){ reject(new Error('Google sign-in could not load. Check the internet connection.')); };
+    document.head.appendChild(s);
+  });
+}
+
+/* ---------- Calls to Apps Script ---------- */
+function api(fn){
+  const args = Array.prototype.slice.call(arguments,1);
+  if(!LIVE){
+    return new Promise(function(resolve,reject){ setTimeout(function(){ try{ resolve(MOCK[fn].apply(null,args)); }catch(e){ reject(e); } }, 250); });
+  }
+  return callApi(fn, args, false);
+}
+function callApi(fn, args, retried){
+  return ensureAuth().then(function(){
+    return fetch(CFG.apiUrl, {method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:fn, args:args, token:AUTH.token})});
+  }).then(function(r){
+    if(!r.ok) throw new Error('The server returned '+r.status);
+    return r.json();
+  }).then(function(j){
+    if(j.ok) return j.data;
+    if(j.code==='auth' && !retried){ clearAuth(); return callApi(fn, args, true); }
+    if(j.code==='forbidden'){
+      try{ google.accounts.id.disableAutoSelect(); }catch(e){}
+      const who=AUTH.email; clearAuth(); AUTH.email='';
+      showGate('This Google account is not on the staff list.', j.error || ('The account '+who+' does not have access.'));
+    }
+    throw new Error(j.error || 'Unknown error');
+  });
+}
+
+const WORKFLOW = {
+  'Teacher File Audit':['teacher','hod','principal'],
+  'Lesson Plan and Learner Books':['teacher']
+};
+const ROLE_LABEL = {teacher:'Subject Teacher', hod:'Departmental Head', principal:'Principal'};
+const STATUS_FOR = {teacher:'Awaiting teacher', hod:'Awaiting Departmental Head', principal:'Awaiting Principal'};
+function nextStatus(form, signoffs){
+  const steps = WORKFLOW[form] || [];
+  for (const s of steps){ if(!signoffs[s]) return STATUS_FOR[s]; }
+  return 'Complete';
+}
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let LISTS = {teachers:[],subjects:[],grades:[],monitors:[]};
+let USER_EMAIL = '';
+const state = { tfa:{details:{},answers:{}}, lpb:{details:{},answers:{}} };
+let currentView = 'tfa';
+
+function store(k,v){ try{ localStorage.setItem('marian_cm_'+k, JSON.stringify(v)); }catch(e){} }
+function load(k){ try{ const v = localStorage.getItem('marian_cm_'+k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+function forget(k){ try{ localStorage.removeItem('marian_cm_'+k); }catch(e){} }
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function today(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function guessTerm(){ const m=new Date().getMonth()+1; return m<=3?'1':m<=6?'2':m<=9?'3':'4'; }
+function toast(msg, err){
+  document.querySelectorAll('.toast').forEach(function(x){x.remove();});
+  const t=document.createElement('div'); t.className='toast'+(err?' err':''); t.textContent=msg;
+  document.body.appendChild(t); setTimeout(function(){t.remove();}, err?5000:3000);
+}
+
+function downloadReport(rep){
+  if(!rep || rep.error){
+    toast(rep && rep.error==='preview' ? 'The PDF report is created once the tool is connected to the school\'s Google Sheet.' : 'The PDF could not be created: '+(rep&&rep.error||'unknown error'), true);
+    return;
+  }
+  try{
+    const bin=atob(rep.base64), bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    const a=document.createElement('a'); a.href=url; a.download=rep.fileName||'report.pdf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);}, 4000);
+  }catch(e){
+    if(rep.url) window.open(rep.url,'_blank'); else toast('Download failed', true);
+  }
+}
+function fetchReport(id, btn){
+  const label=btn?btn.textContent:'';
+  if(btn){ btn.disabled=true; btn.textContent='Preparing PDF...'; }
+  api('getReportPdf', id).then(function(r){ downloadReport(r); }).catch(function(e){ toast('Could not get the PDF: '+(e.message||e), true); })
+    .then(function(){ if(btn){ btn.disabled=false; btn.textContent=label; } });
+}
+let LAST_REPORT=null;
+
+/* =========================================================
+   RENDER FORMS
+   ========================================================= */
+function allItems(form){ const out=[]; form.sections.forEach(function(s){ s.items.forEach(function(i){ out.push(Object.assign({section:s.id, sectionTitle:s.title}, i)); }); }); return out; }
+function isVisible(form, item){
+  if(!item.showIf) return true;
+  return (state[form.key].answers[item.showIf[0]]||{}).v === item.showIf[1];
+}
+function answerable(item){ return item.type !== 'heading'; }
+
+function renderForm(key){
+  const form = FORMS[key];
+  const st = state[key];
+  const root = document.getElementById('view-'+key);
+  let h = '<div class="page-title"><div><h2>'+esc(form.name)+'</h2><p>'+esc(form.intro)+'</p></div></div>';
+
+  h += '<div class="card static"><div class="card-head"><h3>Details</h3></div><div class="card-body"><div class="grid">';
+  form.details.forEach(function(d){
+    const val = st.details[d.id] || '';
+    h += '<label class="f"><span>'+esc(d.label)+(d.req?' <span class="req">*</span>':'')+'</span>';
+    if(d.type==='select'){
+      h += '<select data-detail="'+d.id+'"><option value=""></option>'+d.options.map(function(o){return '<option'+(o===val?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>';
+    } else {
+      h += '<input type="'+(d.type||'text')+'" data-detail="'+d.id+'" value="'+esc(val)+'"'+(d.list?' list="dl-'+d.list+'"':'')+' autocomplete="off">';
+    }
+    h += '</label>';
+  });
+  h += '</div></div></div>';
+
+  form.sections.forEach(function(sec){
+    h += '<div class="card" data-section="'+sec.id+'"><div class="card-head" data-toggle="1"><h3>'+esc(sec.title)+'</h3><span class="count" data-count="'+sec.id+'"></span><span class="chev">&#9662;</span></div><div class="sec-bar"><span data-bar="'+sec.id+'"></span></div><div class="card-body">';
+    if(sec.rating){
+      h += '<div class="scale-key"><span><b>Rating:</b></span>'+RATING.map(function(r){return '<span><b>'+r.v+'</b> '+r.l+'</span>';}).join('')+'</div>';
+    }
+    sec.items.forEach(function(it){ h += itemHtml(form, it); });
+    h += '</div></div>';
+  });
+
+  h += '<div class="card static"><div class="card-head"><h3>Overall comments</h3></div><div class="card-body pad"><textarea data-overall="1" rows="4" placeholder="General observations, strengths and priorities for support">'+esc(st.overall||'')+'</textarea></div></div>';
+  root.innerHTML = h;
+  updateProgress();
+}
+
+function itemHtml(form, it){
+  const st = state[form.key];
+  const a = st.answers[it.ref] || {};
+  const cls = ['item']; if(it.sub) cls.push('sub'); if(it.type==='heading') cls.push('heading'); if(a.v==='No') cls.push('flag');
+  const hidden = !isVisible(form,it) ? ' hidden' : '';
+  let h = '<div class="'+cls.join(' ')+hidden+'" data-ref="'+it.ref+'">';
+  h += '<div class="ref">'+esc(it.ref)+'</div>';
+  h += '<div class="txt">'+esc(it.text)+(it.hint?'<span class="hint">'+esc(it.hint)+'</span>':'')+'</div>';
+  if(it.type==='heading'){ return h+'</div>'; }
+
+  if(it.type==='text'){
+    h += '<div></div><div class="extra"><textarea data-text="'+it.ref+'" rows="2" placeholder="Required when 1.5.1 is No">'+esc(a.v||'')+'</textarea></div></div>';
+    return h;
+  }
+
+  h += '<div class="choices">';
+  if(it.type==='rate'){
+    RATING.forEach(function(r){ h += '<button type="button" class="chip rate'+(String(a.v)===String(r.v)?' on':'')+'" data-ans="'+it.ref+'" data-val="'+r.v+'" title="'+r.l+'">'+r.v+'</button>'; });
+    if(it.na) h += '<button type="button" class="chip na'+(a.v==='N/A'?' on':'')+'" data-ans="'+it.ref+'" data-val="N/A">N/A</button>';
+  } else {
+    h += '<button type="button" class="chip yes'+(a.v==='Yes'?' on':'')+'" data-ans="'+it.ref+'" data-val="Yes">Yes</button>';
+    h += '<button type="button" class="chip no'+(a.v==='No'?' on':'')+'" data-ans="'+it.ref+'" data-val="No">No</button>';
+    if(it.na) h += '<button type="button" class="chip na'+(a.v==='N/A'?' on':'')+'" data-ans="'+it.ref+'" data-val="N/A">N/A</button>';
+  }
+  h += '</div>';
+
+  h += '<div class="extra">';
+  if(it.options){
+    const sel = a.opts || [];
+    h += '<div class="opts">'+it.options.map(function(o){ return '<button type="button" class="chip opt'+(sel.indexOf(o)>-1?' on':'')+'" data-opt="'+it.ref+'" data-val="'+esc(o)+'">'+esc(o)+'</button>'; }).join('')+'</div>';
+  }
+  const needsRemedial = a.v==='No' || (it.type==='rate' && (String(a.v)==='1'));
+  if(needsRemedial){
+    h += '<div class="remedial">'
+      + '<label class="f full"><span>Remedial action <span class="req">*</span></span><textarea data-rem="'+it.ref+'" data-field="action" rows="2" placeholder="What needs to happen to address this?">'+esc(a.action||'')+'</textarea></label>'
+      + '<label class="f">Responsible person<input type="text" data-rem="'+it.ref+'" data-field="responsible" value="'+esc(a.responsible||'')+'" list="dl-teachers"></label>'
+      + '<label class="f"><span>Due date <span class="req">*</span></span><input type="date" data-rem="'+it.ref+'" data-field="due" value="'+esc(a.due||'')+'"></label>'
+      + '<label class="f">Comment<input type="text" data-rem="'+it.ref+'" data-field="comment" value="'+esc(a.comment||'')+'"></label>'
+      + '</div>';
+  } else if(a.showComment || a.comment){
+    h += '<input type="text" data-rem="'+it.ref+'" data-field="comment" value="'+esc(a.comment||'')+'" placeholder="Comment">';
+  } else {
+    h += '<button type="button" class="link" data-addcomment="'+it.ref+'">+ Add comment</button>';
+  }
+  h += '</div></div>';
+  return h;
+}
+
+function rerenderItem(key, ref){
+  const form = FORMS[key];
+  const it = allItems(form).find(function(x){return x.ref===ref;});
+  const el = document.querySelector('#view-'+key+' .item[data-ref="'+CSS.escape(ref)+'"]');
+  if(!el||!it) return;
+  const tmp = document.createElement('div'); tmp.innerHTML = itemHtml(form, it);
+  el.replaceWith(tmp.firstChild);
+}
+
+/* =========================================================
+   STATS
+   ========================================================= */
+function computeStats(key){
+  const form = FORMS[key]; const st = state[key];
+  let total=0, answered=0, yes=0, no=0, noYN=0, na=0, rateSum=0, rateN=0;
+  const bySec = {};
+  form.sections.forEach(function(s){ bySec[s.id] = {title:s.title,total:0,answered:0,yes:0,no:0,noYN:0,na:0,rateSum:0,rateN:0}; });
+  allItems(form).forEach(function(it){
+    if(!answerable(it) || !isVisible(form,it)) return;
+    const b = bySec[it.section]; const a = st.answers[it.ref]||{};
+    total++; b.total++;
+    const v = a.v;
+    const has = it.type==='text' ? !!(v && String(v).trim()) : (v!==undefined && v!=='');
+    if(has){ answered++; b.answered++; }
+    if(it.type==='text') return;
+    if(v==='Yes'){ yes++; b.yes++; }
+    else if(v==='No'){ no++; noYN++; b.no++; b.noYN++; }
+    else if(v==='N/A'){ na++; b.na++; }
+    else if(it.type==='rate' && v){
+      const n=Number(v); rateSum+=n; rateN++; b.rateSum+=n; b.rateN++;
+      if(n===1){ no++; b.no++; }
+    }
+  });
+  return {
+    total, answered, yes, no, na,
+    compliance: (yes+noYN)>0 ? yes/(yes+noYN) : null,
+    avgRating: rateN>0 ? rateSum/rateN : null,
+    bySec
+  };
+}
+function pct(x){ return x==null ? '-' : Math.round(x*100)+'%'; }
+
+function updateProgress(){
+  if(currentView!=='tfa' && currentView!=='lpb') return;
+  const key=currentView, s=computeStats(key);
+  document.getElementById('progText').textContent = s.answered+' of '+s.total+' answered';
+  document.getElementById('progFill').style.width = (s.total? s.answered/s.total*100:0)+'%';
+  if(key==='lpb'){
+    document.getElementById('statMain').textContent = s.avgRating==null?'-':s.avgRating.toFixed(1);
+    document.getElementById('statMainLabel').textContent = 'Avg rating';
+  } else {
+    document.getElementById('statMain').textContent = pct(s.compliance);
+    document.getElementById('statMainLabel').textContent = 'Compliance';
+  }
+  document.getElementById('statNo').textContent = s.no;
+  Object.keys(s.bySec).forEach(function(id){
+    const b=s.bySec[id];
+    const c=document.querySelector('#view-'+key+' [data-count="'+id+'"]');
+    const bar=document.querySelector('#view-'+key+' [data-bar="'+id+'"]');
+    if(c) c.innerHTML = (b.answered===b.total && b.total>0) ? '<span class="badge-done">Done'+(b.no?' · '+b.no+' to follow up':'')+'</span>' : b.answered+' / '+b.total;
+    if(bar) bar.style.width = (b.total? b.answered/b.total*100:0)+'%';
+  });
+}
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+function saveDraft(key){ store('draft_'+key, state[key]); }
+
+document.addEventListener('click', function(e){
+  const t = e.target.closest('button, .card-head[data-toggle], .so-row');
+  if(!t) return;
+  const view = currentView;
+
+  if(t.classList.contains('tab')){ switchView(t.dataset.view); return; }
+  if(t.dataset.toggle){ t.parentElement.classList.toggle('collapsed'); return; }
+
+  if(t.dataset.ans){
+    const ref=t.dataset.ans, val=t.dataset.val, st=state[view];
+    const a = st.answers[ref] = st.answers[ref] || {};
+    a.v = (a.v===val) ? '' : val;
+    rerenderItem(view, ref);
+    // dependent items
+    allItems(FORMS[view]).forEach(function(it){
+      if(it.showIf && it.showIf[0]===ref){
+        const el=document.querySelector('#view-'+view+' .item[data-ref="'+CSS.escape(it.ref)+'"]');
+        if(el) el.classList.toggle('hidden', !isVisible(FORMS[view],it));
+      }
+    });
+    saveDraft(view); updateProgress(); return;
+  }
+  if(t.dataset.opt){
+    const ref=t.dataset.opt, val=t.dataset.val, st=state[view];
+    const a = st.answers[ref] = st.answers[ref] || {};
+    a.opts = a.opts || [];
+    const i=a.opts.indexOf(val); if(i>-1) a.opts.splice(i,1); else a.opts.push(val);
+    t.classList.toggle('on'); saveDraft(view); return;
+  }
+  if(t.dataset.addcomment){
+    const ref=t.dataset.addcomment, st=state[view];
+    (st.answers[ref] = st.answers[ref]||{}).showComment = true;
+    rerenderItem(view, ref);
+    const inp=document.querySelector('#view-'+view+' [data-rem="'+CSS.escape(ref)+'"][data-field="comment"]'); if(inp) inp.focus();
+    return;
+  }
+  if(t.classList.contains('so-row')){ selectSignoff(t.dataset.id); return; }
+});
+
+document.addEventListener('input', function(e){
+  const t=e.target, view=currentView;
+  if(view!=='tfa' && view!=='lpb') return;
+  const st=state[view];
+  t.classList.remove('invalid');
+  if(t.dataset.detail){ st.details[t.dataset.detail]=t.value; }
+  else if(t.dataset.text){ (st.answers[t.dataset.text]=st.answers[t.dataset.text]||{}).v=t.value; updateProgress(); }
+  else if(t.dataset.rem){ (st.answers[t.dataset.rem]=st.answers[t.dataset.rem]||{})[t.dataset.field]=t.value; }
+  else if(t.dataset.overall){ st.overall=t.value; }
+  else return;
+  saveDraft(view);
+});
+document.addEventListener('change', function(e){
+  const t=e.target;
+  if(t.tagName==='SELECT' && t.dataset.detail && (currentView==='tfa'||currentView==='lpb')){ state[currentView].details[t.dataset.detail]=t.value; saveDraft(currentView); }
+});
+
+document.getElementById('btnClear').addEventListener('click', function(){
+  if(currentView!=='tfa' && currentView!=='lpb') return;
+  const b=this;
+  if(b.dataset.armed!=='1'){ b.dataset.armed='1'; b.textContent='Click again to clear'; setTimeout(function(){ b.dataset.armed=''; b.textContent='Clear form'; }, 3000); return; }
+  b.dataset.armed=''; b.textContent='Clear form';
+  resetForm(currentView, true);
+  toast('Form cleared');
+});
+document.getElementById('btnSubmit').addEventListener('click', function(){ submitForm(currentView); });
+
+function resetForm(key, keepContext){
+  const prev = state[key].details;
+  state[key] = {details:{year:String(new Date().getFullYear()), term:guessTerm(), auditDate:today()}, answers:{}};
+  if(keepContext){ ['monitor','monitorRole'].forEach(function(k){ if(prev[k]) state[key].details[k]=prev[k]; }); }
+  forget('draft_'+key);
+  renderForm(key);
+}
+
+/* =========================================================
+   VALIDATION AND SUBMIT
+   ========================================================= */
+function validate(key){
+  const form=FORMS[key], st=state[key], problems=[];
+  let first=null;
+  function mark(sel, msg){ const el=document.querySelector('#view-'+key+' '+sel); if(el){ el.classList.add('invalid'); if(!first) first=el; } problems.push(msg); }
+  form.details.forEach(function(d){ if(d.req && !String(st.details[d.id]||'').trim()) mark('[data-detail="'+d.id+'"]', d.label+' is required'); });
+  allItems(form).forEach(function(it){
+    if(!answerable(it) || !isVisible(form,it)) return;
+    const a=st.answers[it.ref]||{};
+    if(it.type==='text'){ if(!String(a.v||'').trim()) mark('[data-text="'+CSS.escape(it.ref)+'"]', it.ref+' needs an answer'); return; }
+    if(!a.v){
+      const el=document.querySelector('#view-'+key+' .item[data-ref="'+CSS.escape(it.ref)+'"]');
+      if(el){ el.classList.add('flag'); if(!first) first=el; }
+      problems.push(it.ref+' not answered'); return;
+    }
+    if(a.v==='No' || (it.type==='rate' && String(a.v)==='1')){
+      if(!String(a.action||'').trim()) mark('[data-rem="'+CSS.escape(it.ref)+'"][data-field="action"]', it.ref+' needs a remedial action');
+      if(!a.due) mark('[data-rem="'+CSS.escape(it.ref)+'"][data-field="due"]', it.ref+' needs a due date');
+    }
+  });
+  if(first){
+    const card=first.closest('.card'); if(card) card.classList.remove('collapsed');
+    first.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  return problems;
+}
+
+function buildPayload(key){
+  const form=FORMS[key], st=state[key], stats=computeStats(key);
+  const rows=[];
+  allItems(form).forEach(function(it){
+    if(!answerable(it) || !isVisible(form,it)) return;
+    const a=st.answers[it.ref]||{};
+    let score='';
+    if(a.v==='Yes') score=1; else if(a.v==='No') score=0; else if(it.type==='rate' && a.v && a.v!=='N/A') score=Number(a.v);
+    rows.push({
+      section: it.sectionTitle, ref: it.ref, criterion: it.text,
+      response: it.type==='text' ? '' : String(a.v||''),
+      score: score,
+      selections: (a.opts||[]).join('; '),
+      comment: it.type==='text' ? String(a.v||'') : String(a.comment||''),
+      action: String(a.action||''), responsible: String(a.responsible||''), due: String(a.due||''),
+      followUp: (a.v==='No' || (it.type==='rate' && String(a.v)==='1'))
+    });
+  });
+  const secStats = form.sections.map(function(sec){ return sec.id; }).map(function(id){ const b=stats.bySec[id]; return {id:id,title:b.title,yes:b.yes,no:b.no,na:b.na,compliance:(b.yes+b.noYN)>0?b.yes/(b.yes+b.noYN):null,avgRating:b.rateN?b.rateSum/b.rateN:null}; });
+  return {
+    formKey:key, formName:form.name, details:st.details, overall:st.overall||'',
+    stats:{yes:stats.yes,no:stats.no,na:stats.na,compliance:stats.compliance,avgRating:stats.avgRating,sections:secStats},
+    rows:rows
+  };
+}
+
+function submitForm(key){
+  if(key!=='tfa' && key!=='lpb') return;
+  const problems = validate(key);
+  if(problems.length){ toast(problems.length===1 ? problems[0] : problems.length+' things still need attention, starting with: '+problems[0], true); return; }
+  const payload = buildPayload(key);
+  const btn=document.getElementById('btnSubmit'); btn.disabled=true; btn.textContent='Saving and creating PDF...';
+  api('submitAudit', payload).then(function(res){
+    btn.disabled=false; btn.textContent='Submit';
+    forget('draft_'+key);
+    LAST_REPORT=res.report||null;
+    showSummary(payload, res.id);
+    resetForm(key, true);
+  }).catch(function(err){
+    btn.disabled=false; btn.textContent='Submit';
+    toast('Could not save: '+(err && err.message ? err.message : err)+'. Your answers are still here, so try again.', true);
+  });
+}
+
+/* =========================================================
+   SUMMARY (printable)
+   ========================================================= */
+function showSummary(p, id){
+  const d=p.details, s=p.stats, isTfa=p.formKey==='tfa';
+  const logo=document.querySelector('.crest img').src;
+  let h = '<div class="card"><div class="summary-head"><img src="'+logo+'" alt=""><div><h3>'+esc(p.formName)+': Report</h3><p>Marian Roman Catholic Secondary School · Reference '+esc(id)+'</p></div></div>';
+  h += '<div class="kv">'
+    + kv(isTfa?'Subject teacher':'Educator', d.teacher) + kv('Subject', d.subject) + kv('Grade', d.grade)
+    + kv('Year / Term', d.year+' / Term '+d.term) + kv('Date', d.auditDate) + kv(isTfa?'Monitor':'Checked by', d.monitor + (d.monitorRole?' ('+d.monitorRole+')':''))
+    + (isTfa?'':kv('Curriculum section (ATP)', d.atp)+kv('Topic', d.topic)+kv('Time frame', d.timeFrame))
+    + '</div>';
+  h += '<div class="big-stats">';
+  if(isTfa) h += '<div class="s"><div class="v">'+pct(s.compliance)+'</div><div class="l">Compliance</div></div>';
+  else h += '<div class="s"><div class="v">'+(s.avgRating==null?'-':s.avgRating.toFixed(1))+' / 4</div><div class="l">Lesson plan rating</div></div>';
+  h += '<div class="s"><div class="v">'+s.yes+'</div><div class="l">Met</div></div>';
+  h += '<div class="s warn"><div class="v">'+s.no+'</div><div class="l">Not met / follow-up</div></div>';
+  h += '<div class="s"><div class="v">'+s.na+'</div><div class="l">Not applicable</div></div></div>';
+
+  h += '<div class="pad"><table class="t"><thead><tr><th>Section</th><th>Met</th><th>Not met</th><th>N/A</th><th>'+(isTfa?'Compliance':'Result')+'</th></tr></thead><tbody>';
+  s.sections.forEach(function(sec){
+    const res = sec.avgRating!=null ? sec.avgRating.toFixed(1)+' / 4' : (sec.compliance==null?'-':'<span class="meter"><span style="width:'+Math.round(sec.compliance*100)+'%"></span></span>'+pct(sec.compliance));
+    h += '<tr><td>'+esc(sec.title)+'</td><td>'+sec.yes+'</td><td>'+sec.no+'</td><td>'+sec.na+'</td><td>'+res+'</td></tr>';
+  });
+  h += '</tbody></table></div>';
+
+  const fus = p.rows.filter(function(r){return r.followUp;});
+  h += '<div class="pad"><h3 style="margin:0 0 10px;font-size:16px">Remedial actions</h3>';
+  if(fus.length){
+    h += '<table class="t"><thead><tr><th>Ref</th><th>Criterion</th><th>Remedial action</th><th>Responsible</th><th>Due</th></tr></thead><tbody>';
+    fus.forEach(function(r){ h += '<tr><td>'+esc(r.ref)+'</td><td>'+esc(r.criterion)+'</td><td>'+esc(r.action)+'</td><td>'+esc(r.responsible)+'</td><td>'+esc(r.due)+'</td></tr>'; });
+    h += '</tbody></table>';
+  } else h += '<p style="margin:0;color:var(--muted)">None. All applicable criteria were met.</p>';
+  h += '</div>';
+  if(p.overall) h += '<div class="pad"><h3 style="margin:0 0 6px;font-size:16px">Overall comments</h3><p style="margin:0;white-space:pre-wrap">'+esc(p.overall)+'</p></div>';
+
+  const steps = WORKFLOW[p.formName];
+  h += '<div class="pad"><h3 style="margin:0 0 10px;font-size:16px">Sign-off</h3><table class="t"><thead><tr><th>Role</th><th>Name</th><th>Date</th></tr></thead><tbody>';
+  h += '<tr><td>'+(isTfa?'Monitor':'Departmental Head')+'</td><td>'+esc(d.monitor)+'</td><td>'+esc(d.auditDate)+'</td></tr>';
+  steps.forEach(function(r){ h += '<tr><td>'+ROLE_LABEL[r]+'</td><td>Pending</td><td></td></tr>'; });
+  h += '</tbody></table></div>';
+  const r=LAST_REPORT;
+    h += '<div class="actions-row"><button class="btn gold" id="btnPdf">Download PDF report</button>'
+    + '<button class="btn ghost" onclick="window.print()">Print this page</button><button class="btn ghost" onclick="switchView(\''+p.formKey+'\')">Start another '+esc(p.formName)+'</button><button class="btn ghost" onclick="switchView(\'sign\')">Go to Sign-off</button></div></div>';
+  if(r && r.error && r.error!=='preview') h = '<div class="banner" style="margin:0 0 14px;background:var(--no-soft);border-color:var(--no);color:var(--no)">The audit was saved, but the PDF could not be created ('+esc(r.error)+'). Use "Rebuild PDF for selected audit" in the Sheet menu.</div>' + h;
+  document.getElementById('view-summary').innerHTML = h;
+  document.getElementById('btnPdf').onclick=function(){ downloadReport(LAST_REPORT); };
+  switchView('summary');
+  toast('Saved. Reference '+id);
+}
+function kv(k,v){ return '<div><span>'+esc(k)+'</span>'+esc(v||'-')+'</div>'; }
+
+/* =========================================================
+   SIGN-OFF
+   ========================================================= */
+let PENDING=[], SELECTED=null;
+function renderSignoff(){
+  const root=document.getElementById('view-sign');
+  root.innerHTML = '<div class="page-title"><div><h2>Sign-off and reports</h2><p>Audits waiting for acknowledgement, and completed audits with their PDF reports. The teacher signs first, then the Departmental Head and the Principal (Teacher File Audit only).</p></div><button class="btn ghost" id="btnRefresh">Refresh</button></div>'
+    + '<div class="card static"><div class="filters"><input type="text" id="soSearch" placeholder="Search teacher, subject or reference"><select id="soStatus"><option value="open">Waiting for sign-off</option><option value="">All audits</option><option>Awaiting teacher</option><option>Awaiting Departmental Head</option><option>Awaiting Principal</option><option>Complete</option></select></div><div class="so-list" id="soList"><div class="empty">Loading...</div></div></div>'
+    + '<div id="soDetail"></div>';
+  document.getElementById('btnRefresh').onclick = loadPending;
+  document.getElementById('soSearch').oninput = drawPending;
+  document.getElementById('soStatus').onchange = drawPending;
+  loadPending();
+}
+function loadPending(){
+  api('getPending').then(function(list){ PENDING=list||[]; drawPending(); }).catch(function(err){ document.getElementById('soList').innerHTML='<div class="empty">Could not load: '+esc(err.message||err)+'</div>'; });
+}
+function drawPending(){
+  const q=(document.getElementById('soSearch').value||'').toLowerCase(), f=document.getElementById('soStatus').value;
+  const list=PENDING.filter(function(a){ return (!f || (f==='open' ? a.status!=='Complete' : a.status===f)) && (!q || [a.id,a.teacher,a.subject,a.monitor].join(' ').toLowerCase().indexOf(q)>-1); });
+  const el=document.getElementById('soList');
+  if(!list.length){ el.innerHTML='<div class="empty">'+(f==='open'?'Nothing waiting for sign-off.':'No audits found.')+'</div>'; document.getElementById('soDetail').innerHTML=''; return; }
+  el.innerHTML = list.map(function(a){
+    const res = a.form==='Teacher File Audit' ? pct(a.compliance)+' compliance' : (a.avgRating==null?'-':Number(a.avgRating).toFixed(1)+' / 4 rating');
+    return '<div class="so-row'+(SELECTED===a.id?' sel':'')+'" data-id="'+esc(a.id)+'"><div><b>'+esc(a.teacher)+'</b><small>'+esc(a.form)+' · '+esc(a.id)+'</small></div><div>'+esc(a.subject)+'<small>Grade '+esc(a.grade)+' · Term '+esc(a.term)+'</small></div><div>'+res+'<small>'+esc(a.no)+' to follow up</small></div><div><span class="status'+(a.status==='Complete'?' done':'')+'">'+esc(a.status)+'</span></div></div>';
+  }).join('');
+}
+function selectSignoff(id){
+  SELECTED=id; drawPending();
+  const a=PENDING.find(function(x){return x.id===id;}); if(!a) return;
+  const steps=WORKFLOW[a.form]||[]; const so=a.signoffs||{};
+  const next=steps.find(function(s){return !so[s];});
+  let h='<div class="card static"><div class="card-head"><h3>'+esc(a.teacher)+': '+esc(a.subject)+' Grade '+esc(a.grade)+'</h3><span class="count">'+esc(a.id)+'</span></div><div class="card-body">';
+  h+='<div class="steps"><div class="step ok"><b>'+(a.form==='Teacher File Audit'?'Monitor':'Departmental Head')+'</b>'+esc(a.monitor)+'<br><small>'+esc(a.auditDate)+'</small></div>';
+  steps.forEach(function(s){ const d=so[s]; h+='<div class="step '+(d?'ok':(s===next?'next':''))+'"><b>'+ROLE_LABEL[s]+'</b>'+(d?esc(d.name)+'<br><small>'+esc(d.date)+'</small>':(s===next?'Next to sign':'Waiting'))+'</div>'; });
+  h+='</div>';
+  if(next){
+    const decl = next==='teacher' ? 'I confirm that I have seen this audit and discussed the findings and remedial actions.' : next==='hod' ? 'I confirm that I have reviewed this audit and the remedial actions.' : 'I confirm that I have reviewed and approve this audit.';
+    h+='<div class="grid"><label class="f">Signing as<input type="text" value="'+ROLE_LABEL[next]+'" disabled></label><label class="f"><span>Full name <span class="req">*</span></span><input type="text" id="soName"'+(next==='teacher'?' value="'+esc(a.teacher)+'"':'')+'></label><label class="f" style="grid-column:1/-1">Comment (optional)<textarea id="soComment" rows="2"></textarea></label><label style="grid-column:1/-1;display:flex;gap:8px;align-items:flex-start;font-size:14px"><input type="checkbox" id="soConfirm" style="margin-top:3px"> '+decl+'</label></div>';
+    h+='<div class="actions-row"><button class="btn primary" id="soGo">Sign off</button><button class="btn ghost" id="soPdf">Download PDF so far</button></div>';
+  } else {
+    h+='<div class="actions-row"><button class="btn gold" id="soPdf">Download final PDF report</button>'+'</div>';
+  }
+  h+='</div></div>';
+  document.getElementById('soDetail').innerHTML=h;
+  document.getElementById('soDetail').scrollIntoView({behavior:'smooth',block:'start'});
+  const pb=document.getElementById('soPdf'); if(pb) pb.onclick=function(){ fetchReport(a.id, pb); };
+  const go=document.getElementById('soGo');
+  if(go) go.onclick=function(){
+    const name=document.getElementById('soName').value.trim();
+    if(!name){ document.getElementById('soName').classList.add('invalid'); toast('Please type your full name', true); return; }
+    if(!document.getElementById('soConfirm').checked){ toast('Please tick the confirmation box', true); return; }
+    go.disabled=true; go.textContent='Saving and updating PDF...';
+    api('signOff', a.id, next, name, document.getElementById('soComment').value.trim()).then(function(r){
+      SELECTED=null; loadPending();
+      const det=document.getElementById('soDetail');
+      const done=r.status==='Complete';
+      det.innerHTML='<div class="card static"><div class="pad"><h3 style="margin:0 0 6px;font-size:16px">Signed. '+(done?'This audit is now complete.':'Status: '+esc(r.status))+'</h3><p style="margin:0;color:var(--muted)">The PDF report has been updated with this sign-off.</p></div><div class="actions-row"><button class="btn gold" id="soDl">Download '+(done?'final ':'')+'PDF report</button></div></div>';
+      document.getElementById('soDl').onclick=function(){ downloadReport(r.report); };
+      toast('Signed. Status: '+r.status);
+    }).catch(function(err){ go.disabled=false; go.textContent='Sign off'; toast('Could not sign: '+(err.message||err), true); });
+  };
+}
+
+/* =========================================================
+   NAVIGATION AND START-UP
+   ========================================================= */
+function switchView(v){
+  currentView=v;
+  ['tfa','lpb','sign','summary'].forEach(function(x){ document.getElementById('view-'+x).classList.toggle('hidden', x!==v); });
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.view===v); });
+  document.getElementById('footerBar').classList.toggle('hidden', !(v==='tfa'||v==='lpb'));
+  if(v==='sign') renderSignoff();
+  if(v==='tfa'||v==='lpb') updateProgress();
+  window.scrollTo(0,0);
+}
+
+function buildDatalists(){
+  Object.keys(LISTS).forEach(function(k){
+    let dl=document.getElementById('dl-'+k);
+    if(!dl){ dl=document.createElement('datalist'); dl.id='dl-'+k; document.body.appendChild(dl); }
+    dl.innerHTML=(LISTS[k]||[]).map(function(v){return '<option value="'+esc(v)+'">';}).join('');
+  });
+}
+
+function startData(){
+  return api('getInitData').then(function(r){
+    LISTS=Object.assign(LISTS, r.lists||{}); USER_EMAIL=r.email||'';
+    buildDatalists();
+  }).catch(function(err){ toast('Could not load lists: '+(err.message||err), true); buildDatalists(); });
+}
+
+function init(){
+  ['tfa','lpb'].forEach(function(k){
+    const d=load('draft_'+k);
+    if(d && d.answers){ state[k]=d; } else { state[k]={details:{year:String(new Date().getFullYear()), term:guessTerm(), auditDate:today()}, answers:{}}; }
+    renderForm(k);
+  });
+  switchView('tfa');
+
+  if(!LIVE){
+    document.getElementById('demoBanner').classList.remove('hidden');
+    startData();
+    return;
+  }
+  let saved=null; try{ saved=sessionStorage.getItem('marian_cm_token'); }catch(e){}
+  if(saved){ try{ setAuth(saved); }catch(e){ clearAuth(); } }
+  if(!authValid()) showGate();
+  loadGis().then(function(){
+    google.accounts.id.initialize({client_id:CFG.clientId, callback:onCredential, auto_select:true, cancel_on_tap_outside:false, use_fedcm_for_prompt:true});
+    google.accounts.id.renderButton(document.getElementById('gsiBtn'), {theme:'filled_black', size:'large', shape:'pill', text:'signin_with', width:260});
+    if(!authValid()) google.accounts.id.prompt();
+  }).catch(function(e){ showGate(null, e.message); });
+  ensureAuth().then(startData);
+
+  if('serviceWorker' in navigator && location.protocol==='https:'){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+}
+init();
+</script>
+</body>
+</html>
