@@ -1,7 +1,7 @@
 /* Keeps the app shell available on a weak connection. Data always comes live from Apps Script. */
-const CACHE = 'marian-cm-v1';
+const CACHE = 'marian-cm-v2';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest',
-  'icons/crest.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon-48.png'];
+  'icons/crest.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon-48.png', 'icons/favicon-32.png', 'favicon.ico'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
