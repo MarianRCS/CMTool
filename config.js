@@ -5,5 +5,5 @@
  */
 window.MARIAN_CONFIG = {
   // Web app URL from Apps Script: Deploy > Manage deployments (ends in /exec)
-  apiUrl: 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE'
+  apiUrl: 'https://script.google.com/macros/s/AKfycbwuzCyYdeSQmBNgAN9qscZ4R29by8ecu2glpCeQm6Nimde1kWeYA9-bPJ1xqpEPBcXzyw/exec'
 };
