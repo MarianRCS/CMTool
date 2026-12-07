@@ -1,7 +1,7 @@
 {
-  "name": "Marian Curriculum Monitoring",
-  "short_name": "Marian Audit",
-  "description": "Teacher File Audits and Lesson Plan checks for Marian Roman Catholic Secondary School.",
+  "name": "Marian Teacher Administration Tool",
+  "short_name": "Marian TAT",
+  "description": "Period registers, class attendance and curriculum monitoring for Marian Roman Catholic Secondary School.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
